@@ -1,0 +1,9 @@
+{
+  "title": "Custom Render!",
+  "subtitle": "Triggered via Python Orchestrator",
+  "theme": {
+    "primaryColor": "#1a1a1a",
+    "secondaryColor": "#ff0080",
+    "textColor": "#ffffff"
+  }
+}
