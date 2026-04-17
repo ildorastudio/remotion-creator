@@ -10,6 +10,11 @@ import { releaseChangelogMetadata as metadata8 } from "../../compositions/09-rel
 import { podcastIntroMetadata as metadata9 } from "../../compositions/10-podcast-intro/metadata";
 import { devMetricsMetadata as metadata10 } from "../../compositions/11-dev-metrics/metadata";
 import { modelComparisonMetadata as metadata11 } from "../../compositions/12-model-comparison/metadata";
+import { cinematicRevealMetadata as metadata12 } from "../../compositions/13-cinematic-reveal/metadata";
+import { liveChartMetadata as metadata13 } from "../../compositions/14-live-chart/metadata";
+import { glitchRevealMetadata as metadata14 } from "../../compositions/15-glitch-reveal/metadata";
+import { isometricCityMetadata as metadata15 } from "../../compositions/16-isometric-city/metadata";
+import { kineticTypeMetadata as metadata16 } from "../../compositions/17-kinetic-type/metadata";
 import { TemplateDefinition } from "./types";
 
 export const templateRegistry: TemplateDefinition<any>[] = [
@@ -25,6 +30,11 @@ export const templateRegistry: TemplateDefinition<any>[] = [
   metadata9,
   metadata10,
   metadata11,
+  metadata12,
+  metadata13,
+  metadata14,
+  metadata15,
+  metadata16,
 ];
 
 

@@ -15,7 +15,7 @@ export const audioVisualizerMetadata: TemplateDefinition<AudioVisualizerProps> =
   fps: DEFAULTS.fps,
   defaultProps: {
     audioUrl: "sample-audio.mp3",
-    barCount: 20,
+    barCount: 64,
     color: "#1db954",
   },
   schema: audioVisualizerSchema,

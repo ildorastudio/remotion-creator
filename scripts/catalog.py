@@ -84,7 +84,7 @@ BASE_COMPOSITIONS = [
         "fps": 30,
         "default_props": {
             "audioUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-            "barCount": 20,
+            "barCount": 64,
             "color": "#1db954",
         },
     },

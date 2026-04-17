@@ -306,12 +306,12 @@ export const DevMetrics: React.FC<DevMetricsProps> = (props) => {
     return () => clearTimeout(timer);
   }, [handle, props.metrics]);
 
-  // While data is "loading", render nothing (Remotion will wait)
-  if (!resolvedMetrics) return null;
-
   // ---- Animation values ----
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+
+  // While data is "loading", render nothing (Remotion will wait)
+  if (!resolvedMetrics) return null;
 
   // Background fade-in
   const bgOpacity = interpolate(frame, [0, 20], [0, 1], {
