@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "remotion": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "@remotion/mcp@latest"
+      ],
+      "env": {}
+    }
+  }
+}

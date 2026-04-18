@@ -15,6 +15,7 @@ import { liveChartMetadata as metadata13 } from "../../compositions/14-live-char
 import { glitchRevealMetadata as metadata14 } from "../../compositions/15-glitch-reveal/metadata";
 import { isometricCityMetadata as metadata15 } from "../../compositions/16-isometric-city/metadata";
 import { kineticTypeMetadata as metadata16 } from "../../compositions/17-kinetic-type/metadata";
+import { llmComparisonMetadata as metadata17 } from "../../compositions/18-llm-comparison/metadata";
 import { TemplateDefinition } from "./types";
 
 export const templateRegistry: TemplateDefinition<any>[] = [
@@ -35,6 +36,7 @@ export const templateRegistry: TemplateDefinition<any>[] = [
   metadata14,
   metadata15,
   metadata16,
+  metadata17,
 ];
 
 
