@@ -1,0 +1,11 @@
+[Scene 1]
+<Narration for scene 1 — plain text only. No markdown, no stage directions, no emojis. Just speakable sentences.>
+
+[Scene 2]
+<Narration for scene 2.>
+
+[Scene 3]
+<Narration for scene 3.>
+
+[Scene N]
+<Narration for scene N.>
