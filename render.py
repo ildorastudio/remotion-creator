@@ -7,7 +7,6 @@ from rich.console import Console
 from rich.table import Table
 from typing import Optional, Dict, Any
 
-from scripts.db_manager import init_db, create_job, update_job_status, get_job, find_job_by_prefix, list_jobs
 from scripts.catalog import get_catalogue, get_composition
 
 console = Console()
@@ -54,27 +53,9 @@ def validate_assets(props: Any, public_dir: Path) -> bool:
     return all(check_value(v) for v in props.values())
 
 
-def write_manifest(job_dir: Path, job_id: str, composition_id: str, timestamp: str,
-                   status: str, **kwargs):
-    manifest = {
-        "jobId": job_id,
-        "compositionId": composition_id,
-        "timestamp": timestamp,
-        "status": status,
-        **kwargs,
-    }
-    with open(job_dir / "manifest.json", "w") as f:
-        json.dump(manifest, f, indent=2)
-
-
 def perform_render(composition_id: str, props_data: Optional[Dict], quality: str,
-                   output_dir: str, still: bool, frame: int, job_id: Optional[str] = None):
+                   output_dir: str, still: bool, frame: int):
     kind = "still" if still else "video"
-
-    if not job_id:
-        job_id = create_job(composition_id, props_data or {}, quality, kind=kind, frame=frame)
-
-    update_job_status(job_id, "processing")
 
     timestamp = datetime.now().strftime("%Y-%m-%dT%H%M%S")
     job_dir = Path(output_dir) / composition_id / timestamp
@@ -105,9 +86,6 @@ def perform_render(composition_id: str, props_data: Optional[Dict], quality: str
         props_data = normalize_props(props_data)
         if not validate_assets(props_data, Path("public")):
             _print_err("Render aborted: one or more local assets are missing.")
-            update_job_status(job_id, "failed", error="Missing local assets")
-            write_manifest(job_dir, job_id, composition_id, timestamp,
-                           "failed", error="Missing local assets")
             return
 
         temp_props = job_dir / "props.json"
@@ -115,7 +93,7 @@ def perform_render(composition_id: str, props_data: Optional[Dict], quality: str
             json.dump(props_data, f)
         cmd.extend(["--props", str(temp_props)])
 
-    console.print(f"[bold blue]Starting render for [green]{composition_id}[/green] (Job: {job_id[:8]})...[/bold blue]")
+    console.print(f"[bold blue]Starting render for [green]{composition_id}[/green]...[/bold blue]")
 
     try:
         start_time = datetime.now()
@@ -123,21 +101,15 @@ def perform_render(composition_id: str, props_data: Optional[Dict], quality: str
         duration = (datetime.now() - start_time).total_seconds()
 
         _print_ok(f"Render completed successfully in {duration:.2f}s!")
-        update_job_status(job_id, "success", output_path=str(output_file))
-        write_manifest(job_dir, job_id, composition_id, timestamp, "success",
-                       durationSeconds=duration, output=str(output_file),
-                       quality=quality, props=props_data)
 
     except subprocess.CalledProcessError as e:
         _print_err(f"Render failed with exit code {e.returncode}")
-        update_job_status(job_id, "failed", error=str(e))
-        write_manifest(job_dir, job_id, composition_id, timestamp, "failed", error=str(e))
 
 
 @click.group()
 def cli():
     """Remotion Video Platform Orchestrator"""
-    init_db()
+    pass
 
 
 @cli.command()
@@ -212,55 +184,6 @@ def render(composition_id, props, batch, quality, output_dir, still, frame):
         perform_render(composition_id, props_data, quality, output_dir, still, frame)
 
 
-@cli.command()
-@click.option("--limit", default=10, help="Number of jobs to list.")
-def history(limit):
-    """Show the render history."""
-    jobs = list_jobs(limit)
-    if not jobs:
-        _print_warn("No jobs found in history.")
-        return
-
-    table = Table(title="Render History")
-    table.add_column("Job ID", style="cyan", no_wrap=True)
-    table.add_column("Composition", style="green")
-    table.add_column("Kind", style="dim")
-    table.add_column("Status", style="magenta")
-    table.add_column("Created At", style="dim")
-
-    for job in jobs:
-        table.add_row(
-            job["id"][:8] + "...",
-            job["composition_id"],
-            job.get("kind", "video"),
-            job["status"],
-            job["created_at"],
-        )
-
-    console.print(table)
-
-
-@cli.command()
-@click.argument("job_id")
-@click.option("--quality", type=click.Choice(["low", "medium", "high"]), help="Override original quality.")
-def reproduce(job_id, quality):
-    """Reproduce a video rendering using a previous job ID."""
-    job = get_job(job_id)
-    if not job:
-        job = find_job_by_prefix(job_id)
-    if not job:
-        _print_err(f"Job {job_id} not found.")
-        return
-
-    _print_ok(f"Reproducing job {job['id'][:8]}...")
-    perform_render(
-        job["composition_id"],
-        job["props"],
-        quality or job["quality"],
-        "out",
-        job.get("kind", "video") == "still",
-        job.get("frame", 0),
-    )
 
 
 if __name__ == "__main__":

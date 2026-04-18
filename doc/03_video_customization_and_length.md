@@ -24,16 +24,6 @@ export const HelloWorldSchema = z.object({
 ### 2. Default Properties and the UI Fallback
 When a property is missing in production, it will strictly error out to prevent broken renders. However, each template has a `metadata.ts` config which holds `defaultProps`. If you preview the template via `npm run dev`, Remotion Studio maps these default props dynamically and creates an interactive right-hand panel where you can scrub UI inputs to see live updates.
 
-### 3. Aspect Ratios and Dimensions
-A unique feature of this repo is its handling of orientations. If you examine `scripts/catalog.py` and `src/Root.tsx`, you'll notice a dynamic generation pipeline.
-If a composition is inherently wide (e.g. 1920x1080), the code artificially generates a second Composition named `<id>-portrait` configured to `1080x1920`. 
-
-Inside your React components:
-```typescript
-const { width, height } = useVideoConfig();
-const isPortrait = height > width;
-```
-You can use `isPortrait` dynamically to resize fonts or rotate absolute flex layouts.
 
 ## Deciding and Automating Video Length
 

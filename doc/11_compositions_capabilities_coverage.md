@@ -35,7 +35,6 @@ This document maps every composition to the Remotion capabilities it demonstrate
 | `spring()` | Bouncy title entrance with custom damping |
 | `interpolate()` | Subtitle opacity and Y-position fade-in |
 | `AbsoluteFill` | Full-frame absolute positioning |
-| Responsive layout | Portrait vs landscape detection via `isPortrait` |
 | Parameterized generation | Zod schema for title/subtitle text |
 
 ---

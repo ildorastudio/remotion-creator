@@ -21,7 +21,7 @@ uv run python render.py compositions --category social
 
 ### Step 2: Preparing Your Payload (Props)
 React components are stateless functions relative to their `props`. To generate a custom video, you must pass structured JSON data matching the template's strict Zod schema.
-Create a `.json` file inside `data/` or anywhere else. Sample `my-props.json`:
+Create a `my-props.json` file in your workspace:
 ```json
 {
   "title": "Welcome to Antigravity",
@@ -38,7 +38,7 @@ Create a `.json` file inside `data/` or anywhere else. Sample `my-props.json`:
 ### Step 3: Triggering a Generation Job
 With your composition ID and JSON file ready, run:
 ```bash
-uv run python render.py render --id 01-hello-world --props data/my-props.json
+uv run python render.py render --id 01-hello-world --props my-props.json
 ```
 **Advanced Arguments:**
 - `--quality`: Supported options are `low`, `medium`, and `high`. This modifies FFmpeg CRF values under the hood (e.g., high = CRF 16 for near-lossless, low = CRF 32 for smaller data).
@@ -46,28 +46,17 @@ uv run python render.py render --id 01-hello-world --props data/my-props.json
 
 ### Step 4: Batch Rendering Operations
 For iterative rendering based on lots of data (e.g., rendering a video for each 100 users):
-1. Place 100 individual JSON files in a directory (e.g., `data/batch-jobs/`).
+1. Place 100 individual JSON files in a directory (e.g., `batch-jobs/`).
 2. Run the command using the `--batch` flag instead of `--props`.
 ```bash
-uv run python render.py render --id 01-hello-world --batch data/batch-jobs/ --quality medium
+uv run python render.py render --id 01-hello-world --batch batch-jobs/ --quality medium
 ```
 The server will sequentially execute jobs and save individual distinct manifests in the output directories.
 
 ### Step 5: Rendering Still Frames (Thumbnails)
 Sometimes you need a thumbnail instead of a full MP4 generation. Instead of rendering a high-compute video, use:
 ```bash
-uv run python render.py render --id 01-hello-world --props data/my-props.json --still --frame 45
+uv run python render.py render --id 01-hello-world --props my-props.json --still --frame 45
 ```
 This renders exactly frame 45 as a static PNG.
 
-### Step 6: Historic Auditing and Reproducibility
-The orchestrator logs jobs into an SQLite database (`jobs.db`).
-**List recent runs:**
-```bash
-uv run python render.py history --limit 20
-```
-**Reproduce a past failure or success:**
-You do not need to hunt down the old JSON props file. If you know the job ID (e.g. `a1b2c3d4`), the CLI retrieves the past JSON blob from the SQLite DB and reconstructs the run.
-```bash
-uv run python render.py reproduce a1b2c3d4 --quality high
-```

@@ -18,12 +18,18 @@ A simplified, terminal-driven orchestrator for Remotion video renders.
    uv run python render.py compositions
    ```
 
-3. **Render a Video**:
+3. **Render a Video (uses default props)**:
    ```bash
-   uv run python render.py render --id 01-hello-world --props data/01-hello-world/default.json
+   uv run python render.py render --id 01-hello-world
    ```
 
-4. **Render a Still Frame**:
+4. **Render with Custom Props (Optional)**:
+   ```bash
+   # Create a my-props.json file first with your custom data
+   uv run python render.py render --id 01-hello-world --props my-props.json
+   ```
+
+5. **Render a Still Frame**:
    ```bash
    uv run python render.py render --id 01-hello-world --still --frame 45
    ```
@@ -34,15 +40,12 @@ The `render.py` script is your main entry point:
 
 - `compositions`: List all registered Remotion templates.
 - `render`: Trigger a rendering job (single or still; use `--batch` for multiple props files).
-- `history`: View previous render jobs.
-- `reproduce`: Re-run an old job using its ID.
 
 ## 📂 Project Structure
 
 - `render.py`: Main CLI tool.
 - `src/`: Remotion composition source code (React).
-- `data/`: Sample JSON props for testing.
-- `scripts/`: Internal logic for database management and cataloging.
+- `scripts/`: Internal logic for cataloging.
 - `out/`: All rendered videos and images are saved here.
 
 ## 📺 Previewing
