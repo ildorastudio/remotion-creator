@@ -9,7 +9,9 @@
     "render": "remotion render",
     "still": "remotion still",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src --ext .ts,.tsx"
+    "lint": "eslint src --ext .ts,.tsx",
+    "new-video": "node scripts/new-video.mjs",
+    "scaffold-composition": "node scripts/scaffold-composition.mjs"
   },
   "keywords": [],
   "author": "",
